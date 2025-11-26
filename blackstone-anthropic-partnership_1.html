@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackstone × Anthropic Partnership</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blackstone-navy: #0a1628;
+            --blackstone-slate: #1a2a42;
+            --anthropic-coral: #da7756;
+            --anthropic-sand: #d4a574;
+            --gold-accent: #c9a962;
+            --platinum: #e8e6e1;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255,255,255,0.7);
+            --gradient-luxury: linear-gradient(135deg, #0a1628 0%, #1a2a42 50%, #0f1d30 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--blackstone-navy);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--blackstone-navy);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-accent);
+            border-radius: 4px;
+        }
+
+        /* Noise Overlay */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 24px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(180deg, rgba(10,22,40,0.95) 0%, rgba(10,22,40,0) 100%);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-divider {
+            width: 1px;
+            height: 24px;
+            background: var(--gold-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 120px 60px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-luxury);
+        }
+
+        .hero-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(201,169,98,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201,169,98,0.03) 1px, transparent 1px);
+            background-size: 80px 80px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(80px, 80px); }
+        }
+
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: orbFloat 8s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(218,119,86,0.15) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+        }
+
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(201,169,98,0.1) 0%, transparent 70%);
+            bottom: -150px;
+            left: -150px;
+            animation-delay: -4s;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 1000px;
+        }
+
+        .partnership-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 28px;
+            background: rgba(201,169,98,0.1);
+            border: 1px solid rgba(201,169,98,0.3);
+            border-radius: 50px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gold-accent);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .partnership-badge span {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold-accent);
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 500;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero-title .highlight {
+            background: linear-gradient(135deg, var(--anthropic-coral), var(--gold-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 50px;
+            line-height: 1.7;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .btn-primary {
+            padding: 18px 40px;
+            background: linear-gradient(135deg, var(--anthropic-coral), var(--anthropic-sand));
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(218,119,86,0.3);
+        }
+
+        .btn-secondary {
+            padding: 18px 40px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: var(--gold-accent);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 60px;
+            background: rgba(26,42,66,0.5);
+            border-top: 1px solid rgba(201,169,98,0.1);
+            border-bottom: 1px solid rgba(201,169,98,0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            position: relative;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(180deg, transparent, rgba(201,169,98,0.3), transparent);
+        }
+
+        .stat-card:last-child::after {
+            display: none;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--gold-accent), var(--anthropic-sand));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 120px 60px;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 80px;
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold-accent);
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Products Section */
+        .products-section {
+            background: var(--blackstone-navy);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, rgba(26,42,66,0.8), rgba(15,29,48,0.8));
+            border: 1px solid rgba(201,169,98,0.15);
+            border-radius: 20px;
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(201,169,98,0.4);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--anthropic-coral), var(--gold-accent));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(218,119,86,0.2), rgba(201,169,98,0.2));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .product-description {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .product-features {
+            list-style: none;
+        }
+
+        .product-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-secondary);
+        }
+
+        .product-features li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-check {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, var(--anthropic-coral), var(--gold-accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            flex-shrink: 0;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            background: linear-gradient(180deg, var(--blackstone-navy) 0%, var(--blackstone-slate) 100%);
+        }
+
+        .pricing-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-table {
+            background: rgba(26,42,66,0.6);
+            border: 1px solid rgba(201,169,98,0.2);
+            border-radius: 24px;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+        }
+
+        .pricing-header {
+            display: grid;
+            grid-template-columns: 2fr repeat(4, 1fr);
+            background: rgba(201,169,98,0.1);
+            padding: 30px 40px;
+            gap: 20px;
+        }
+
+        .pricing-header-cell {
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gold-accent);
+            text-align: center;
+        }
+
+        .pricing-header-cell:first-child {
+            text-align: left;
+        }
+
+        .pricing-row {
+            display: grid;
+            grid-template-columns: 2fr repeat(4, 1fr);
+            padding: 25px 40px;
+            gap: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: background 0.3s ease;
+        }
+
+        .pricing-row:hover {
+            background: rgba(201,169,98,0.05);
+        }
+
+        .pricing-row:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-product {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-product-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .pricing-product-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .pricing-cell {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .discount-badge {
+            background: linear-gradient(135deg, var(--anthropic-coral), var(--gold-accent));
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .tier-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        /* Workshop Section */
+        .workshop-section {
+            background: var(--blackstone-navy);
+            position: relative;
+        }
+
+        .workshop-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .workshop-card {
+            background: linear-gradient(135deg, rgba(26,42,66,0.8), rgba(15,29,48,0.8));
+            border: 1px solid rgba(201,169,98,0.15);
+            border-radius: 20px;
+            padding: 50px;
+            position: relative;
+        }
+
+        .workshop-tier {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--anthropic-coral), var(--gold-accent));
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 25px;
+        }
+
+        .workshop-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .workshop-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .workshop-details {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .workshop-detail {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+        }
+
+        .workshop-detail-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(201,169,98,0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .workshop-topics {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .workshop-topics h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gold-accent);
+            margin-bottom: 15px;
+        }
+
+        .topic-tag {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin: 5px 5px 5px 0;
+            color: var(--text-secondary);
+        }
+
+        /* Credits Section */
+        .credits-section {
+            background: linear-gradient(135deg, rgba(218,119,86,0.1), rgba(201,169,98,0.05));
+            border-top: 1px solid rgba(201,169,98,0.2);
+            border-bottom: 1px solid rgba(201,169,98,0.2);
+        }
+
+        .credits-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .credits-amount {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--gold-accent), var(--anthropic-coral));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .credits-label {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        .credits-breakdown {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .credits-item {
+            text-align: center;
+        }
+
+        .credits-item-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold-accent);
+            margin-bottom: 10px;
+        }
+
+        .credits-item-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Support Section */
+        .support-section {
+            background: var(--blackstone-navy);
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .support-card {
+            background: linear-gradient(135deg, rgba(26,42,66,0.6), rgba(15,29,48,0.6));
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .support-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(201,169,98,0.3);
+        }
+
+        .support-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(218,119,86,0.15), rgba(201,169,98,0.15));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 1.5rem;
+        }
+
+        .support-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .support-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 150px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--blackstone-slate), var(--blackstone-navy));
+        }
+
+        .cta-glow {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(218,119,86,0.15) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            filter: blur(80px);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 25px;
+        }
+
+        .cta-description {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 50px;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+        }
+
+        .footer-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-divider {
+            width: 1px;
+            height: 30px;
+            background: var(--gold-accent);
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .footer-confidential {
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Animations on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Interactive Demo Section */
+        .demo-section {
+            background: linear-gradient(180deg, var(--blackstone-slate), var(--blackstone-navy));
+            overflow: hidden;
+        }
+
+        .demo-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .demo-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 25px;
+        }
+
+        .demo-content p {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .demo-terminal {
+            background: #0d1117;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .terminal-header {
+            background: #161b22;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .terminal-dot.red { background: #ff5f56; }
+        .terminal-dot.yellow { background: #ffbd2e; }
+        .terminal-dot.green { background: #27ca40; }
+
+        .terminal-title {
+            margin-left: 15px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .terminal-body {
+            padding: 30px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            min-height: 350px;
+        }
+
+        .terminal-line {
+            margin-bottom: 8px;
+            opacity: 0;
+            animation: typeIn 0.5s ease forwards;
+        }
+
+        .terminal-line:nth-child(1) { animation-delay: 0.5s; }
+        .terminal-line:nth-child(2) { animation-delay: 1s; }
+        .terminal-line:nth-child(3) { animation-delay: 1.5s; }
+        .terminal-line:nth-child(4) { animation-delay: 2s; }
+        .terminal-line:nth-child(5) { animation-delay: 2.5s; }
+        .terminal-line:nth-child(6) { animation-delay: 3s; }
+        .terminal-line:nth-child(7) { animation-delay: 3.5s; }
+        .terminal-line:nth-child(8) { animation-delay: 4s; }
+
+        @keyframes typeIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .terminal-prompt { color: #58a6ff; }
+        .terminal-command { color: #7ee787; }
+        .terminal-output { color: #8b949e; }
+        .terminal-success { color: #3fb950; }
+        .terminal-highlight { color: var(--anthropic-coral); }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .products-grid,
+            .workshop-grid,
+            .demo-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .support-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-header,
+            .pricing-row {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .pricing-header-cell:first-child,
+            .pricing-product {
+                text-align: center;
+            }
+
+            nav {
+                padding: 20px 30px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 80px 30px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-card::after {
+                display: none;
+            }
+
+            .credits-breakdown {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+
+    <nav>
+        <div class="logo-container">
+            <div class="logo">Blackstone</div>
+            <div class="logo-divider"></div>
+            <div class="logo">Anthropic</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#products">Products</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#workshops">Workshops</a></li>
+            <li><a href="#support">Support</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-orb orb-1"></div>
+        <div class="hero-orb orb-2"></div>
+        <div class="hero-content">
+            <div class="partnership-badge">
+                <div class="badge-dot"></div>
+                <span>Strategic Partnership 2025</span>
+            </div>
+            <h1 class="hero-title">
+                Transform Your Portfolio<br>with <span class="highlight">Claude AI</span>
+            </h1>
+            <p class="hero-subtitle">
+                Exclusive access to Anthropic's most advanced AI capabilities. 
+                Preferential pricing, dedicated support, and hands-on enablement 
+                for Blackstone portfolio companies.
+            </p>
+            <div class="hero-cta">
+                <button class="btn-primary" onclick="document.getElementById('pricing').scrollIntoView({behavior: 'smooth'})">View Pricing</button>
+                <button class="btn-secondary" onclick="document.getElementById('demo').scrollIntoView({behavior: 'smooth'})">See Claude Code</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-card reveal">
+                <div class="stat-number">$125K</div>
+                <div class="stat-label">API Credits Pool</div>
+            </div>
+            <div class="stat-card reveal">
+                <div class="stat-number">25%</div>
+                <div class="stat-label">Max Discount</div>
+            </div>
+            <div class="stat-card reveal">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Portfolio Companies</div>
+            </div>
+            <div class="stat-card reveal">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Priority Support</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="products-section">
+        <div class="section-header reveal">
+            <div class="section-label">Products</div>
+            <h2 class="section-title">Enterprise-Grade AI Solutions</h2>
+            <p class="section-description">
+                From conversational AI to autonomous coding agents, Claude delivers 
+                transformative capabilities for every function in your organization.
+            </p>
+        </div>
+        <div class="products-grid">
+            <div class="product-card reveal">
+                <div class="product-icon">💬</div>
+                <h3 class="product-title">Claude Enterprise</h3>
+                <p class="product-description">
+                    The most capable AI assistant for enterprise teams. Enhanced security, 
+                    expanded context windows, and administrative controls built for scale.
+                </p>
+                <ul class="product-features">
+                    <li><span class="feature-check">✓</span> 500K token context window</li>
+                    <li><span class="feature-check">✓</span> SSO & SCIM provisioning</li>
+                    <li><span class="feature-check">✓</span> Extended thinking for complex analysis</li>
+                    <li><span class="feature-check">✓</span> Native GitHub integration</li>
+                    <li><span class="feature-check">✓</span> Admin console & usage analytics</li>
+                </ul>
+            </div>
+            <div class="product-card reveal">
+                <div class="product-icon">⚡</div>
+                <h3 class="product-title">Claude Code</h3>
+                <p class="product-description">
+                    An agentic coding tool that lives in your terminal. Claude Code understands 
+                    your codebase, executes commands, and ships production code autonomously.
+                </p>
+                <ul class="product-features">
+                    <li><span class="feature-check">✓</span> Full codebase awareness</li>
+                    <li><span class="feature-check">✓</span> Autonomous task execution</li>
+                    <li><span class="feature-check">✓</span> Git-native workflows</li>
+                    <li><span class="feature-check">✓</span> MCP server integrations</li>
+                    <li><span class="feature-check">✓</span> Team collaboration features</li>
+                </ul>
+            </div>
+            <div class="product-card reveal">
+                <div class="product-icon">🔧</div>
+                <h3 class="product-title">Claude API</h3>
+                <p class="product-description">
+                    Build production AI applications with our industry-leading API. 
+                    Access Claude's full capabilities programmatically with enterprise SLAs.
+                </p>
+                <ul class="product-features">
+                    <li><span class="feature-check">✓</span> Multiple model options</li>
+                    <li><span class="feature-check">✓</span> Tool use & function calling</li>
+                    <li><span class="feature-check">✓</span> Vision & document analysis</li>
+                    <li><span class="feature-check">✓</span> Streaming responses</li>
+                    <li><span class="feature-check">✓</span> 99.9% uptime SLA</li>
+                </ul>
+            </div>
+            <div class="product-card reveal">
+                <div class="product-icon">🛡️</div>
+                <h3 class="product-title">Enterprise Security</h3>
+                <p class="product-description">
+                    Built with security-first architecture. SOC 2 Type II certified, 
+                    with data residency options and zero data retention commitments.
+                </p>
+                <ul class="product-features">
+                    <li><span class="feature-check">✓</span> SOC 2 Type II certified</li>
+                    <li><span class="feature-check">✓</span> HIPAA compliant options</li>
+                    <li><span class="feature-check">✓</span> Zero data retention</li>
+                    <li><span class="feature-check">✓</span> EU data residency</li>
+                    <li><span class="feature-check">✓</span> End-to-end encryption</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="demo" class="demo-section">
+        <div class="demo-container">
+            <div class="demo-content reveal">
+                <div class="section-label">Live Demo</div>
+                <h2>Claude Code in Action</h2>
+                <p>
+                    Watch Claude Code autonomously analyze codebases, implement features, 
+                    fix bugs, and ship production-ready code—all from your terminal.
+                </p>
+                <p>
+                    Engineering teams using Claude Code report <strong style="color: var(--gold-accent)">3-5x productivity gains</strong> 
+                    on complex development tasks, from greenfield projects to legacy modernization.
+                </p>
+            </div>
+            <div class="demo-terminal reveal">
+                <div class="terminal-header">
+                    <div class="terminal-dot red"></div>
+                    <div class="terminal-dot yellow"></div>
+                    <div class="terminal-dot green"></div>
+                    <span class="terminal-title">claude-code — ~/portfolio-dashboard</span>
+                </div>
+                <div class="terminal-body">
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span> 
+                        <span class="terminal-command">claude</span> 
+                        <span class="terminal-output">"Add real-time revenue analytics dashboard with charts"</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-output">⠋ Analyzing codebase structure...</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-success">✓</span> 
+                        <span class="terminal-output">Found React app with TypeScript, Tailwind CSS</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-success">✓</span> 
+                        <span class="terminal-output">Creating components/analytics/RevenueChart.tsx</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-success">✓</span> 
+                        <span class="terminal-output">Adding recharts dependency...</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-success">✓</span> 
+                        <span class="terminal-output">Implementing real-time WebSocket connection</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-success">✓</span> 
+                        <span class="terminal-output">Writing unit tests for new components...</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-highlight">✨ Complete!</span> 
+                        <span class="terminal-output">Dashboard ready. Run</span> 
+                        <span class="terminal-command">npm run dev</span> 
+                        <span class="terminal-output">to preview.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing-section">
+        <div class="section-header reveal">
+            <div class="section-label">Preferential Pricing</div>
+            <h2 class="section-title">Volume-Based Discounts</h2>
+            <p class="section-description">
+                Exclusive pricing tiers for Blackstone portfolio companies. 
+                Discounts scale with your organization's adoption.
+            </p>
+        </div>
+        <div class="pricing-container reveal">
+            <div class="pricing-table">
+                <div class="pricing-header">
+                    <div class="pricing-header-cell">Product</div>
+                    <div class="pricing-header-cell">Tier 1<br><small>1-49 seats</small></div>
+                    <div class="pricing-header-cell">Tier 2<br><small>50-99 seats</small></div>
+                    <div class="pricing-header-cell">Tier 3<br><small>100-249 seats</small></div>
+                    <div class="pricing-header-cell">Tier 4<br><small>250+ seats</small></div>
+                </div>
+                <div class="pricing-row">
+                    <div class="pricing-product">
+                        <span class="pricing-product-name">Claude Enterprise</span>
+                        <span class="pricing-product-desc">Per seat / month</span>
+                    </div>
+                    <div class="pricing-cell">
+                        <span class="discount-badge">10%</span>
+                    </div>
+                    <div class="pricing-cell">
+                        <span class="discount-badge">15%</span>
+                    </div>
+                    <div class="pricing-cell">
+                        <span class="discount-badge">20%</span>
+                    </div>
+                    <div class="pricing-cell">
+                        <span class="discount-badge">25%</span>
+                    </div>
+                </div>
+                <div class="pricing-row">
+                    <div class="pricing-product">
+                        <span class="pricing-product-name">Claude Code (Individual)</span>
+                        <span class="pricing-product-desc">Per developer / month</span>
+                    </div>
+                    <div class="pricing-cell">
+                        <span class="discount-badge">10%</span>
+                    </div>
+                    <div class="pricing-cell">
+                        <span class="discount-badge">15%</span>
+                    </div>
+                    <div class="pricing-cell">
+                        <span class="discount-badge">20%</span>
+                    </div>
+                    <div class="pricing-cell">
+                        <span class="discount-badge">25%</span>
+                    </div>
+                </div>
+                <div class="pricing-row">
+                    <div class="pricing-product">
+                        <span class="pricing-product-name">Claude Code (Team)</span>
+                        <span class="pricing-product-desc">Per developer / month</span>
+                    </div>
+                    <div class="pricing-cell">
+                        <span class="discount-badge">10%</span>
+                    </div>
+                    <div class="pricing-cell">
+                        <span class="discount-badge">15%</span>
+                    </div>
+                    <div class="pricing-cell">
+                        <span class="discount-badge">20%</span>
+                    </div>
+                    <div class="pricing-cell">
+                        <span class="discount-badge">25%</span>
+                    </div>
+                </div>
+                <div class="pricing-row">
+                    <div class="pricing-product">
+                        <span class="pricing-product-name">API Credits</span>
+                        <span class="pricing-product-desc">Volume-based commitment</span>
+                    </div>
+                    <div class="pricing-cell">
+                        <span class="discount-badge">10%</span>
+                        <span class="tier-label">$1K-5K/mo</span>
+                    </div>
+                    <div class="pricing-cell">
+                        <span class="discount-badge">15%</span>
+                        <span class="tier-label">$5K-15K/mo</span>
+                    </div>
+                    <div class="pricing-cell">
+                        <span class="discount-badge">20%</span>
+                        <span class="tier-label">$15K-50K/mo</span>
+                    </div>
+                    <div class="pricing-cell">
+                        <span class="discount-badge">25%</span>
+                        <span class="tier-label">$50K+/mo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="credits-section">
+        <div class="credits-content reveal">
+            <div class="credits-amount">$125,000</div>
+            <div class="credits-label">in API Credits for Blackstone Portfolio Companies</div>
+            <div class="credits-breakdown">
+                <div class="credits-item">
+                    <div class="credits-item-value">$2,500</div>
+                    <div class="credits-item-label">Per Portfolio Company</div>
+                </div>
+                <div class="credits-item">
+                    <div class="credits-item-value">50+</div>
+                    <div class="credits-item-label">Companies Eligible</div>
+                </div>
+                <div class="credits-item">
+                    <div class="credits-item-value">90 Days</div>
+                    <div class="credits-item-label">Pilot Duration</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="workshops" class="workshop-section">
+        <div class="section-header reveal">
+            <div class="section-label">Hands-On Enablement</div>
+            <h2 class="section-title">Claude Code Workshops</h2>
+            <p class="section-description">
+                Quarterly workshops led by Anthropic engineers. Transform your 
+                engineering teams into AI-augmented developers.
+            </p>
+        </div>
+        <div class="workshop-grid">
+            <div class="workshop-card reveal">
+                <span class="workshop-tier">101: Fundamentals</span>
+                <h3 class="workshop-title">Getting Started with Claude Code</h3>
+                <p class="workshop-subtitle">
+                    Build foundational skills and generate first wins with Claude Code. 
+                    Perfect for teams new to AI-assisted development.
+                </p>
+                <div class="workshop-details">
+                    <div class="workshop-detail">
+                        <div class="workshop-detail-icon">⏱️</div>
+                        <span>3 Hours</span>
+                    </div>
+                    <div class="workshop-detail">
+                        <div class="workshop-detail-icon">👥</div>
+                        <span>Up to 50 participants</span>
+                    </div>
+                </div>
+                <div class="workshop-topics">
+                    <h4>Topics Covered</h4>
+                    <span class="topic-tag">Core Commands</span>
+                    <span class="topic-tag">Planning Mode</span>
+                    <span class="topic-tag">Thinking Mode</span>
+                    <span class="topic-tag">Context Management</span>
+                    <span class="topic-tag">CLAUDE.md Setup</span>
+                    <span class="topic-tag">Custom Commands</span>
+                </div>
+            </div>
+            <div class="workshop-card reveal">
+                <span class="workshop-tier">201: Advanced</span>
+                <h3 class="workshop-title">Production Deployment</h3>
+                <p class="workshop-subtitle">
+                    Accelerate production deployment with advanced workflows, MCP integrations, 
+                    and team-wide standards for experienced users.
+                </p>
+                <div class="workshop-details">
+                    <div class="workshop-detail">
+                        <div class="workshop-detail-icon">⏱️</div>
+                        <span>4 Hours</span>
+                    </div>
+                    <div class="workshop-detail">
+                        <div class="workshop-detail-icon">👥</div>
+                        <span>Up to 30 participants</span>
+                    </div>
+                </div>
+                <div class="workshop-topics">
+                    <h4>Topics Covered</h4>
+                    <span class="topic-tag">MCP Integrations</span>
+                    <span class="topic-tag">Sub-Agents</span>
+                    <span class="topic-tag">Team Standards</span>
+                    <span class="topic-tag">Security Automation</span>
+                    <span class="topic-tag">SDLC Optimization</span>
+                    <span class="topic-tag">Hackathon Tracks</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="support" class="support-section">
+        <div class="section-header reveal">
+            <div class="section-label">Dedicated Support</div>
+            <h2 class="section-title">White-Glove Enablement</h2>
+            <p class="section-description">
+                Your success is our priority. Access Anthropic's Applied AI team 
+                for strategic guidance and technical implementation support.
+            </p>
+        </div>
+        <div class="support-grid">
+            <div class="support-card reveal">
+                <div class="support-icon">📞</div>
+                <h3 class="support-title">Priority Contact Channel</h3>
+                <p class="support-description">
+                    Named Anthropic point of contact for escalations, 
+                    requests for assistance, and prioritized support.
+                </p>
+            </div>
+            <div class="support-card reveal">
+                <div class="support-icon">🎯</div>
+                <h3 class="support-title">Executive Engagement</h3>
+                <p class="support-description">
+                    Quarterly webinars for C-suite and technical leaders 
+                    on AI strategy, best practices, and value realization.
+                </p>
+            </div>
+            <div class="support-card reveal">
+                <div class="support-icon">🤖</div>
+                <h3 class="support-title">Custom Agent Scoping</h3>
+                <p class="support-description">
+                    Consultation with Anthropic Applied AI team and custom 
+                    agent development with preferred delivery partners.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-bg"></div>
+        <div class="cta-glow"></div>
+        <div class="cta-content reveal">
+            <h2 class="cta-title">Ready to Transform Your Organization?</h2>
+            <p class="cta-description">
+                Join the Blackstone × Anthropic partnership and unlock exclusive 
+                access to the world's most capable AI.
+            </p>
+            <button class="btn-primary" style="font-size: 1.1rem; padding: 22px 50px;">
+                Get Started Today
+            </button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logos">
+            <span class="footer-logo">Blackstone</span>
+            <div class="footer-divider"></div>
+            <span class="footer-logo">Anthropic</span>
+        </div>
+        <p class="footer-text">Strategic Partnership • Through December 31, 2026</p>
+        <p class="footer-confidential">Confidential • Not a Legally Binding Document</p>
+    </footer>
+
+    <script>
+        // Reveal animations on scroll
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', reveal);
+        window.addEventListener('load', reveal);
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Add parallax effect to hero orbs
+        window.addEventListener('mousemove', (e) => {
+            const orbs = document.querySelectorAll('.hero-orb');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            orbs.forEach((orb, index) => {
+                const speed = (index + 1) * 20;
+                orb.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+
+        // Animate stats on scroll
+        const animateValue = (element, start, end, duration) => {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const current = Math.floor(progress * (end - start) + start);
+                
+                if (element.dataset.prefix) {
+                    element.innerHTML = element.dataset.prefix + current.toLocaleString() + (element.dataset.suffix || '');
+                } else {
+                    element.innerHTML = current.toLocaleString() + (element.dataset.suffix || '');
+                }
+                
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        };
+
+        // Intersection observer for stats animation
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const text = stat.textContent;
+                        if (text.includes('$')) {
+                            stat.dataset.prefix = '$';
+                            stat.dataset.suffix = 'K';
+                            animateValue(stat, 0, 125, 2000);
+                        } else if (text.includes('%')) {
+                            stat.dataset.suffix = '%';
+                            animateValue(stat, 0, 25, 2000);
+                        } else if (text.includes('+')) {
+                            stat.dataset.suffix = '+';
+                            animateValue(stat, 0, 50, 2000);
+                        } else if (text.includes('/')) {
+                            // Keep as is for 24/7
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+    </script>
+</body>
+</html>
